@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Chat ❤️</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+/* Login Screen */
+
+#login{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+width:300px;
+}
+
+input{
+padding:10px;
+margin:10px;
+width:80%;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* Chat UI */
+
+#chatApp{
+display:none;
+background:white;
+width:350px;
+height:500px;
+border-radius:20px;
+display:flex;
+flex-direction:column;
+}
+
+#chatHeader{
+background:#ff4d6d;
+color:white;
+padding:15px;
+border-radius:20px 20px 0 0;
+display:flex;
+align-items:center;
+}
+
+#profilePic{
+width:35px;
+height:35px;
+border-radius:50%;
+margin-right:10px;
+object-fit:cover;
+}
+
+#chatBox{
+flex:1;
+padding:10px;
+overflow-y:auto;
+}
+
+.message{
+max-width:70%;
+padding:10px;
+margin:5px;
+border-radius:15px;
+}
+
+.left{
+background:#eee;
+align-self:flex-start;
+}
+
+.right{
+background:#ff4d6d;
+color:white;
+align-self:flex-end;
+}
+
+#buttons{
+text-align:center;
+padding:10px;
+display:none;
+}
+
+#no{
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login">
+
+<h2>Enter Your Name ❤️</h2>
+
+<input id="nameInput" placeholder="Your name">
+
+<br>
+
+<input type="file" id="photoInput">
+
+<br>
+
+<button onclick="startChat()">Start Chat</button>
+
+</div>
+
+<!-- CHAT APP -->
+
+<div id="chatApp">
+
+<div id="chatHeader">
+
+<img id="profilePic">
+
+<span id="chatName"></span>
+
+</div>
+
+<div id="chatBox"></div>
+
+<div id="buttons">
+
+<button onclick="yesClicked()">Yes ❤️</button>
+
+<button id="no" onmouseover="moveNo()">No 😢</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* Messages */
+
+const messages=[
+{side:"left",text:"Hi 😊"},
+{side:"right",text:"Hello!"},
+{side:"left",text:"I wanted to tell you something..."},
+{side:"left",text:"You are really special to me."},
+{side:"left",text:"You always make my day better."},
+{side:"left",text:"So I wanted to ask you..."},
+{side:"left",text:"Will you be my Valentine? ❤️"}
+];
+
+let index=0;
+
+/* Start chat */
+
+function startChat(){
+
+let name=document.getElementById("nameInput").value;
+
+if(name=="") name="Someone Special";
+
+document.getElementById("chatName").innerText=name;
+
+let file=document.getElementById("photoInput").files[0];
+
+if(file){
+document.getElementById("profilePic").src=URL.createObjectURL(file);
+}else{
+document.getElementById("profilePic").src="https://i.imgur.com/4Z7Dz1Z.png";
+}
+
+document.getElementById("login").style.display="none";
+document.getElementById("chatApp").style.display="flex";
+
+showMessage();
+
+}
+
+/* Show messages */
+
+function showMessage(){
+
+if(index<messages.length){
+
+let chat=document.getElementById("chatBox");
+
+let msg=document.createElement("div");
+
+msg.className="message "+messages[index].side;
+
+msg.innerText=messages[index].text;
+
+chat.appendChild(msg);
+
+chat.scrollTop=chat.scrollHeight;
+
+index++;
+
+setTimeout(showMessage,2000);
+
+}
+
+else{
+
+document.getElementById("buttons").style.display="block";
+
+}
+
+}
+
+/* YES */
+
+function yesClicked(){
+
+document.body.innerHTML="<h1 style='color:white;text-align:center;'>🎉 She Said YES! ❤️</h1>";
+
+}
+
+/* NO escape */
+
+function moveNo(){
+
+let btn=document.getElementById("no");
+
+btn.style.left=Math.random()*200+"px";
+btn.style.top=Math.random()*100+"px";
+
+}
+
+</script>
+
+</body>
+</html>
