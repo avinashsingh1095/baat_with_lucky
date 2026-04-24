@@ -1,249 +1,272 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Special Chat ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
 
-body{
-font-family:Arial;
-background:linear-gradient(135deg,#ff758c,#ff7eb3);
-display:flex;
-justify-content:center;
-align-items:center;
-height:100vh;
-margin:0;
-}
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            z-index: 0;
+        }
 
-/* Login Screen */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
 
-#login{
-background:white;
-padding:30px;
-border-radius:15px;
-text-align:center;
-width:300px;
-}
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 105, 135, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
 
-input{
-padding:10px;
-margin:10px;
-width:80%;
-}
+        h1, h2 { font-family: 'Dancing Script', cursive; color: #ff4d6d; }
+        h1 { font-size: 40px; margin-bottom: 10px; }
+        h2 { font-size: 30px; margin-bottom: 20px; }
 
-button{
-padding:10px 20px;
-border:none;
-background:#ff4d6d;
-color:white;
-border-radius:20px;
-cursor:pointer;
-}
+        p { color: #555; font-size: 16px; margin-bottom: 20px; line-height: 1.5; }
 
-/* Chat UI */
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ffccd5;
+            border-radius: 15px;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
 
-#chatApp{
-display:none;
-background:white;
-width:350px;
-height:500px;
-border-radius:20px;
-display:flex;
-flex-direction:column;
-}
+        input[type="text"]:focus { border-color: #ff4d6d; }
 
-#chatHeader{
-background:#ff4d6d;
-color:white;
-padding:15px;
-border-radius:20px 20px 0 0;
-display:flex;
-align-items:center;
-}
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            margin-top: 10px;
+        }
 
-#profilePic{
-width:35px;
-height:35px;
-border-radius:50%;
-margin-right:10px;
-object-fit:cover;
-}
+        .btn:hover { background: #ff2a55; transform: translateY(-2px); }
 
-#chatBox{
-flex:1;
-padding:10px;
-overflow-y:auto;
-}
+        #story-screen, #proposal-screen, #success-screen { display: none; }
 
-.message{
-max-width:70%;
-padding:10px;
-margin:5px;
-border-radius:15px;
-}
+        .photo-frame {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ff4d6d;
+            padding: 3px;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
 
-.left{
-background:#eee;
-align-self:flex-start;
-}
+        .message-box {
+            min-height: 80px;
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
 
-.right{
-background:#ff4d6d;
-color:white;
-align-self:flex-end;
-}
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            height: 50px;
+        }
 
-#buttons{
-text-align:center;
-padding:10px;
-display:none;
-}
+        #btn-yes { background: #4caf50; box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4); }
+        #btn-yes:hover { background: #45a049; }
+        #btn-no { position: absolute; background: #ff4d6d; }
 
-#no{
-position:relative;
-}
+        .heartbeat { animation: beat 1s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.1); } }
 
-</style>
+        /* WhatsApp Chat Box UI */
+        .chat-ui {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #ffccd5;
+        }
+
+        .chat-ui p {
+            font-size: 14px;
+            color: #ff4d6d;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-btn:hover { background: #1ebd57; }
+
+    </style>
 </head>
-
 <body>
 
-<!-- LOGIN -->
+    <div id="hearts-container"></div>
 
-<div id="login">
+    <div class="container" id="login-screen">
+        <h1>Hello Beautiful... ❤️</h1>
+        <p>I have something special for you.</p>
+        <input type="text" id="crushName" placeholder="What's your sweet name?">
+        <label style="display:block; text-align:left; font-size:12px; color:#888; margin-top:10px;">Upload a cute photo (Optional)</label>
+        <input type="file" id="crushPhoto" accept="image/*">
+        <button class="btn" onclick="startStory()">Open My Heart 💌</button>
+    </div>
 
-<h2>Enter Your Name ❤️</h2>
+    <div class="container" id="story-screen">
+        <img id="displayPic" class="photo-frame" src="https://i.imgur.com/4Z7Dz1Z.png" alt="Profile">
+        <h2 id="greetName">Hi!</h2>
+        <div class="message-box" id="messageText">...</div>
+    </div>
 
-<input id="nameInput" placeholder="Your name">
+    <div class="container" id="proposal-screen">
+        <h1 class="heartbeat">💖</h1>
+        <h2>Will you be mine forever?</h2>
+        <p>I promise to always keep you smiling!</p>
+        <div class="btn-group">
+            <button class="btn" id="btn-yes" onclick="sayYes()">YES! 🥰</button>
+            <button class="btn" id="btn-no" onmouseover="dodgeNo()" ontouchstart="dodgeNo()">NO 🥺</button>
+        </div>
+    </div>
 
-<br>
+    <div class="container" id="success-screen">
+        <h1 style="font-size: 45px;">🎉 I KNEW IT! 🎉</h1>
+        <h2>You made me the happiest! ❤️</h2>
+        
+        <div class="chat-ui">
+            <p>Send me your first message as my Valentine! 💌</p>
+            <input type="text" id="waMessage" placeholder="Type something sweet here...">
+            <button class="btn whatsapp-btn" onclick="sendToWhatsApp()">Send to my WhatsApp 💬</button>
+        </div>
+    </div>
 
-<input type="file" id="photoInput">
+    <script>
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for(let i=0; i<20; i++){
+                let heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-bg';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
 
-<br>
+        const storyMessages = [
+            "I've been meaning to tell you something...",
+            "Every time I see your smile, my day gets brighter. ✨",
+            "You are the most amazing person I've ever met.",
+            "I can't stop thinking about you.",
+            "So, I finally gathered some courage..."
+        ];
 
-<button onclick="startChat()">Start Chat</button>
+        let msgIndex = 0;
 
-</div>
+        function startStory() {
+            const nameInput = document.getElementById('crushName').value.trim();
+            document.getElementById('greetName').innerText = "Dear " + (nameInput || "Gorgeous") + ",";
 
-<!-- CHAT APP -->
+            const fileInput = document.getElementById('crushPhoto').files[0];
+            if (fileInput) document.getElementById('displayPic').src = URL.createObjectURL(fileInput);
 
-<div id="chatApp">
+            document.getElementById('login-screen').style.display = "none";
+            document.getElementById('story-screen').style.display = "block";
+            showNextMessage();
+        }
 
-<div id="chatHeader">
+        function showNextMessage() {
+            if (msgIndex < storyMessages.length) {
+                const msgBox = document.getElementById('messageText');
+                msgBox.style.opacity = 0; 
+                setTimeout(() => {
+                    msgBox.innerText = storyMessages[msgIndex];
+                    msgBox.style.opacity = 1; 
+                    msgBox.style.transition = "opacity 0.5s ease";
+                    msgIndex++;
+                    setTimeout(showNextMessage, 3000); 
+                }, 500);
+            } else {
+                document.getElementById('story-screen').style.display = "none";
+                document.getElementById('proposal-screen').style.display = "block";
+                document.getElementById('btn-no').style.left = "calc(50% + 10px)"; 
+            }
+        }
 
-<img id="profilePic">
+        function dodgeNo() {
+            const noBtn = document.getElementById('btn-no');
+            const container = document.getElementById('proposal-screen');
+            const maxX = container.clientWidth - noBtn.clientWidth - 40;
+            const maxY = container.clientHeight - noBtn.clientHeight - 40;
+            noBtn.style.left = Math.floor(Math.random() * maxX) + "px";
+            noBtn.style.top = (Math.floor(Math.random() * maxY) - 50) + "px";
+        }
 
-<span id="chatName"></span>
+        function sayYes() {
+            document.getElementById('proposal-screen').style.display = "none";
+            document.getElementById('success-screen').style.display = "block";
+            createHearts(); createHearts();
+        }
 
-</div>
-
-<div id="chatBox"></div>
-
-<div id="buttons">
-
-<button onclick="yesClicked()">Yes ❤️</button>
-
-<button id="no" onmouseover="moveNo()">No 😢</button>
-
-</div>
-
-</div>
-
-<script>
-
-/* Messages */
-
-const messages=[
-{side:"left",text:"Hi 😊"},
-{side:"right",text:"Hello!"},
-{side:"left",text:"I wanted to tell you something..."},
-{side:"left",text:"You are really special to me."},
-{side:"left",text:"You always make my day better."},
-{side:"left",text:"So I wanted to ask you..."},
-{side:"left",text:"Will you be my Valentine? ❤️"}
-];
-
-let index=0;
-
-/* Start chat */
-
-function startChat(){
-
-let name=document.getElementById("nameInput").value;
-
-if(name=="") name="Someone Special";
-
-document.getElementById("chatName").innerText=name;
-
-let file=document.getElementById("photoInput").files[0];
-
-if(file){
-document.getElementById("profilePic").src=URL.createObjectURL(file);
-}else{
-document.getElementById("profilePic").src="https://i.imgur.com/4Z7Dz1Z.png";
-}
-
-document.getElementById("login").style.display="none";
-document.getElementById("chatApp").style.display="flex";
-
-showMessage();
-
-}
-
-/* Show messages */
-
-function showMessage(){
-
-if(index<messages.length){
-
-let chat=document.getElementById("chatBox");
-
-let msg=document.createElement("div");
-
-msg.className="message "+messages[index].side;
-
-msg.innerText=messages[index].text;
-
-chat.appendChild(msg);
-
-chat.scrollTop=chat.scrollHeight;
-
-index++;
-
-setTimeout(showMessage,2000);
-
-}
-
-else{
-
-document.getElementById("buttons").style.display="block";
-
-}
-
-}
-
-/* YES */
-
-function yesClicked(){
-
-document.body.innerHTML="<h1 style='color:white;text-align:center;'>🎉 She Said YES! ❤️</h1>";
-
-}
-
-/* NO escape */
-
-function moveNo(){
-
-let btn=document.getElementById("no");
-
-btn.style.left=Math.random()*200+"px";
-btn.style.top=Math.random()*100+"px";
-
-}
-
-</script>
-
+        // WhatsApp Chat Function
+        function sendToWhatsApp() {
+            // 👇 YAHAN APNA WHATSAPP NUMBER DALEIN (Country code ke sath, bina + lagaye) 👇
+            const myPhoneNumber = "919876543210"; 
+            
+            const userMsg = document.getElementById('waMessage').value;
+            const finalMsg = encodeURIComponent("I said YES! ❤️\n\n" + userMsg);
+            
+            // Redirects to WhatsApp
+            window.open(`https://wa.me/${myPhoneNumber}?text=${finalMsg}`, '_blank');
+        }
+    </script>
 </body>
 </html>
